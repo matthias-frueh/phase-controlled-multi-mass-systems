@@ -223,4 +223,4 @@ sich.
 
 ## Nachtrag 11.12.2026 — Literatur zu § 2.2
 
-Nr. 45 ist mit der Berichtigung in Anhang C erledigt. Zu Nr. 46 ist die Dreimassenstudie von Korendiy et al. (2026) in § 2.2 und im Literaturverzeichnis aufgenommen. Die weiteren Titel aus Nr. 42 und 46 bleiben offen.
+Nr. 45 ist mit der Berichtigung in Anhang C erledigt. Zu Nr. 46 ist die Dreimassenstudie von Korendiy et al. (2026) in § 2.2 und im Literaturverzeichnis aufgenommen. Die 13 Kandidaten vom September (Nr. 42) sowie die zweite Korendiy-Arbeit, Tian et al. und Battista et al. sind bibliografisch aufgenommen und eingeordnet. Offen bleiben die Nachweise im Altbestand, die 15-%-Angabe und die gesonderte Impact-/Grazing-Liste (Nr. 42) sowie Mikus/Olgac/Sipahi und Zhan/Xu (Nr. 46).
