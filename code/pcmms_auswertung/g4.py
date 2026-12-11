@@ -259,7 +259,10 @@ def freiheitsgrade_mad(n, n_mc=40_000, seed=SEED_ZIEHUNGEN):
 def lj_schwellen(sigma_delta, n0, skalen=None, faktor=FAKTOR):
     """Lⱼ-Schwellen: n-abhängig (Standard) je Modul und Größe; Pooling-Vergleich über die mit `skalen` (je Modul
     {'N': …, 'F': …}, Phase-0-Betrag der Größe) standardisierten Streuungen, mit Bartlett-Prüfung der Homogenität.
-    sigma_delta: {'L1': {'N', 'F'}, …}; n0: {'L1': n, …} (Zahl der Läufe, aus denen sigma_delta stammt)."""
+    sigma_delta: {'L1': {'N', 'F'}, …}; n0: {'L1': n, …} (Zahl der Läufe, aus denen sigma_delta stammt).
+    Im Pooling zählen je Größe nur die Module mit einem Wert und einer Skala ungleich null, einheitlich für Werte,
+    Gewichte, n, Bartlett und Schwellen; mit weniger als zwei Modulen entfällt es (Korrektur vom 10.12.2026, davor
+    brach der Vergleich ab, sobald ein Modul ausfiel)."""
     out = dict(n_abhaengig={}, pooling=None, faktor=faktor)
     for g in ('L1', 'L2', 'L3'):
         if g not in sigma_delta or g not in n0:
@@ -271,16 +274,16 @@ def lj_schwellen(sigma_delta, n0, skalen=None, faktor=FAKTOR):
         gr = [g for g in ('L1', 'L2', 'L3') if g in sigma_delta and g in skalen]
         pool = {}
         for x in ('N', 'F'):
-            w = [(sigma_delta[g][x] / skalen[g][x]) ** 2 for g in gr if sigma_delta[g].get(x) is not None
-                 and skalen[g].get(x)]
-            if len(w) < 2:
+            gx = [g for g in gr if sigma_delta[g].get(x) is not None and skalen[g].get(x)]   # beteiligte Module
+            if len(gx) < 2:
                 continue
-            nn = np.array([int(n0[g]) for g in gr])
+            w = [(sigma_delta[g][x] / skalen[g][x]) ** 2 for g in gx]
+            nn = np.array([int(n0[g]) for g in gx])
             s2 = float(np.average(w, weights=nn - 1))
             out_b = _bartlett(np.asarray(w, float), nn)
             kp = faktor_n(int(nn.sum()), faktor)
             pool[x] = dict(sigma_std=float(np.sqrt(s2)), faktor=kp, n=int(nn.sum()), bartlett=out_b,
-                           schwellen={g: kp * float(np.sqrt(s2)) * skalen[g][x] for g in gr},
+                           schwellen={g: kp * float(np.sqrt(s2)) * skalen[g][x] for g in gx},
                            hinweis='Vergleich, nicht Standard; Homogenität der Modulstreuungen geprüft, nicht '
                                    'vorausgesetzt (die kleine Diagnose entscheidet keine allgemeine Homogenität)')
         out['pooling'] = pool or None
