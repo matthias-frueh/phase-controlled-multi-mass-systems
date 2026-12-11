@@ -155,6 +155,7 @@ Aktuelle Ausgabe: 103 Seiten · XeLaTeX/BibTeX · keine unaufgelösten Verweise.
 39. ~~Formelverzeichnis v2.7: Symbole j, N̂_j, N̂_j⁽¹⁾, Φ_j, T_j, T̃_j, r_j, s und Gl. 4.15, B.6 aufnehmen~~ **erledigt 28.09.**
 40. Abbildung γ₁ des Einzelmoduls über 3f/f_n mit Resonanzlinien erwägen (Daten: gegenprobe_2026-09-26, Abschnitt B).
 41. Nachrechnung nahe der Liftoff-Grenze mit ereignislokalisierendem Löser.
+    Zu Nr. 34 und 41 (11.12.2026) liegt eine [Ereignislöser-Serie an den 23 historischen Langlaufpunkten](../../rechnungen/langlaeufe_2026-12-10/README.md) vor. Eine gezielte Konvergenzfolge nahe der Liftoff-Grenze und die Untersuchung der Einzugsgebiete bleiben offen.
 
 
 ## Abgleich 03.10.2026 — Nachträge vom 2. Oktober 2026

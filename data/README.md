@@ -126,8 +126,8 @@ gibt `recur_frac`, `recur_switches`, `passk`, `meanv` und `sdv` beider Dateien g
 Bekannte Eigenheiten: Festschritt-RK4 über die Kontaktumschaltung. Nach der Notiz ist die Klassifikation ihrer Gruppen
 C und D mit diesem Integrator nicht konvergiert (§5.2); nach der Abnahme von AP-03
 ([`../docs/abnahme_ap02_ap03.md`](../docs/abnahme_ap02_ap03.md)) ist eine Δt/2-Differenz im Kelvin-Voigt-Hüpfbereich
-keine Fehlerschätzung. Eine ereignisgenaue Nachrechnung der 23 Punkte mit
-[`../code/ereignisloeser.py`](../code/ereignisloeser.py) liegt nicht vor. Die Zusatzläufe der Notiz zu (12,17) und
+keine Fehlerschätzung. Eine eigene [Vergleichsrechnung vom Dezember 2026](../rechnungen/langlaeufe_2026-12-10/README.md)
+verwendet den Ereignislöser an denselben 23 Punkten. Die Zusatzläufe der Notiz zu (12,17) und
 (9,9) (§1.2) gehören nicht zu dieser Datei und liegen nicht im Repository.
 
 Hinweis zur Herkunft (Indiz, kein Nachweis; Stand 16.11.2026): Diese Datei und `regime_2400s_dt2.csv` stimmen in fünf
