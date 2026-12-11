@@ -1,18 +1,17 @@
-# AP-04 · Geometrische Vorarbeiten zum V1-Entwurf
+# AP-04 · Dreieckiger Dreimassen-Versuchskörper
 
-Stand 11.12.2026. Für die Konstruktion sind eine frühe Geometrieskizze und eine separate Bewegungsvorschau überliefert. Für V1 sind die Anordnung der Module über den Kraftmesszellen, ihre Führung und die Lage der Indexmarken noch festzulegen.
+Der frühe V1-Entwurf zeigt drei farbig markierte Schlitten auf einem dreieckigen Träger und die zugehörigen Wägezellen. Die Draufsichten stellen zwei Modulanordnungen gegenüber. Die Seitenansicht zeigt, wie der angehobene Rahmen relativ zur Unterlage steht.
 
-| Vorarbeit | Was die Datei zeigt | Bezug zu V1 |
-|---|---|---|
-| `Modellx3.3ma` | Im gespeicherten 3D-Modell liegen drei Körper mit je 256 Dreiecken über einer ebenen Fläche aus zwei Dreiecken. | Räumliche Skizze. Maßeinheit, Toleranzen, Werkstoffe, Lager und Sensorpositionen sind aus der Datei nicht bestimmt. |
-| `01afixpcmms_mass_module_3d.html`, „Massenmodul Gen0-α“ | Die Bewegungsvorschau berechnet und zeichnet die Bahn eines einzelnen Moduls. Im Skript ist dessen Masse mit 0,650 kg angesetzt. | Historische Veranschaulichung einer Modulbewegung. Die 0,650 kg bezeichnen hier das einzelne Modul. |
+![Dreieckiger Versuchskörper mit drei Schlitten und Wägezellen. Darunter die Draufsichten G0 und G60h sowie eine Seitenansicht des angehobenen Rahmens.](abbildungen/v1_dreimassen_versuchskoerper_vorschau.png)
 
-Der [rechnerische V1-Kandidat](../../code/auslegung.py) verwendet drei bewegte Massen zu je 0,100 kg und eine Restmasse von 0,350 kg. Die Geometrievarianten G0 und G60h beziehen sich auf die Lage der Module relativ zu den drei Auflagezellen. Der frühe Entwurf legt diese Wahl noch nicht fest.
+*Bildquelle, zugeordnet am 12.12.2026.* Ausschnitt aus der vom Projektleiter bereitgestellten Bildschirmaufnahme des Codex-Cloud-Entwurfs. Die Übersicht gibt die drei Ansichten in der Auflösung der Vorschau wieder. Die bearbeitbare CAD-Datei und die drei ursprünglichen PNG-Exporte stehen für dieses Konzeptblatt noch aus.
 
-| Für die Konstruktion offen | Zu dokumentieren |
+| Ansicht | Bedeutung für den V1-Entwurf |
 |---|---|
-| Geometrie und Trägeranschluss | Bemaßte Lage der Module und Zellauflagen, Hüllraum und Befestigung. |
-| Führung und Antrieb | Umsetzung des Hubprofils, Freigängigkeit und Einleitung der Querkräfte. |
-| Indexmarken | Für jedes Modul die mechanische Lage der Marke relativ zum Bahnprofil. Für die Auswertung den Versatz zur Referenz bestimmen und seine Unsicherheit festhalten (P0.5). |
+| G0 | Im [Auslegungsmodell](../../code/auslegung.py) stehen die Module über den drei Wägezellen. |
+| G60h | Im Modell ist die Modulanordnung um 60° gedreht und ihr Radius gegenüber dem Zellkreis halbiert. Die beiden Draufsichten halten die Variantenwahl offen. |
+| Rahmenanhebung | Die Entwurfsansicht bezeichnet den Spalt am angehobenen Rahmen mit 6 mm. Der Betriebsspalt zwischen Körperboden und Unterlage ist gesondert festzulegen. [§ 5.1 des Präregistrierungsentwurfs](../praeregistrierung_v2_entwurf.md#51-aufbau) sieht mindestens 10 mm, eine offene bzw. durchbrochene Grundplatte oder andernfalls eine Spaltvariation in P0.3 vor. |
 
-[Arbeitsplan, AP-04](../arbeitsplan_status.md) · [Präregistrierung, Anhang A1](../praeregistrierung_v2_anhang.md) · [Konzept zur Massenverteilung](massenkonzentration_v0_1_2026-10-31.md)
+Für die Detailkonstruktion sind die Lage und Befestigung der Zellauflagen zu bemaßen, Führung und Freigängigkeit der Schlitten festzulegen sowie Lage und Bezug der Indexmarken zum Bahnprofil zu dokumentieren. Die Vorschau hält einen geometrischen Entwurfsstand fest. Aufbau und Messung stehen aus.
+
+[Arbeitsplan, AP-04](../arbeitsplan_status.md) · [Präregistrierung, Anhang A1](../praeregistrierung_v2_anhang.md)
