@@ -246,7 +246,7 @@ Volltext gelesen; Stellgröße ist dort der Phasenversatz zweier Schubkurbelkan�
 Arbeitsorgans, und eine Kraft an Auflage oder Fundament wird nicht ausgewertet. Mikus, Olgac, Sipahi 2009
 und Zhan, Xu 2015 sind nur am Registereintrag geprüft; ob die Arbeit von Zhan und Xu zu den oben als
 „Fang, Xu und Mitarbeiter“ geführten gehört, ist aus den gelesenen Quellen nicht zu entscheiden. Keine der
-drei Arbeiten steht im Literaturverzeichnis (§9), und über die drei Angaben hinaus ist nicht recherchiert.
+drei Arbeiten stand damals im Literaturverzeichnis (§9). Am 11.12.2026 wurde die Dreimassenstudie von Korendiy et al. in § 2.2 und Anhang C des Arbeitspapiers v2.5 aufgenommen.
 
 ---
 
