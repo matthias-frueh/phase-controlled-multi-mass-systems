@@ -254,7 +254,7 @@ offenen Punkte von §12 sind nicht mitentschieden.
 | Kontaktast (Modell) | periodische Lösung ohne Abheben (N > 0 und Auflagerkoordinate z < 0; Docstring von `code/linear_solver.py`). Dass er existiert, heißt nicht, dass der reale Zustand darauf liegt (A3) |
 | Kontaktast (Messung) | Die Vorhersage ŷ⁰ der Konfiguration erfüllt mit den gemessenen Zeigern ρⱼₖ Bedingung (a) aus §5.3, und kein Lauf der Konfiguration bei f zeigt Einzelzell-Liftoff; ausgenommen sind Läufe, die nach G5, G8 oder G10 ungültig sind. Eine Konfiguration außerhalb des Kontaktasts ist nicht auswertbar (§9.1) |
 | θ | Zyklusphase 0 … 2π; θ = 0 am Indeximpuls von Modul 1 (Kombinationsläufe, D2) bzw. von Modul j (Lⱼ); Referenzläufe: virtueller Takt mit f |
-| φⱼ,c | Indexphase von Modul j im Zyklus c: 2π·(t_idx,j − t_idx,1)/T_c mod 2π, mit t_idx,j dem ersten Indeximpuls von Modul j nach t_idx,1 und T_c der Dauer des Zyklus c von Modul 1 |
+| φⱼ,c | Indexphase von Modul j im Zyklus c: 2π·(t_idx,j − t_idx,1)/T_c mod 2π, mit $T_c = r_{c+1} - r_c$ und $t_{\mathrm{idx},1} = r_c$. t_idx,j ist die einzige Flanke im Zählfenster von Modul j nach A9.4 (3). Bei einer mittleren Indexphase näher als 90° an 0° gehört sie zur zeitlich nächsten Bezugsflanke, bei Gleichstand zur späteren |
 | Δδⱼ, φⱼ^P | Δδⱼ = arg x₁⁽¹⁾ − arg x₁⁽ʲ⁾ (mod 360°), mit x₁⁽ʲ⁾ der ersten Weg-Harmonischen von Modul j bezogen auf den eigenen Indeximpuls (P0.5). Profilphase φⱼ^P = φⱼ + Δδⱼ. Alle Sollphasen (Schnitt, Zusatz- und Pilotkonfigurationen, G2) sind Profilphasen; die Regelung stellt die Indexphase φⱼ,soll^P − Δδⱼ ein |
 | φ̄ⱼ, σⱼ | zirkuläres Mittel arg⟨e^{iφⱼ,c}⟩ über die Zyklen eines Laufs; Jitter σⱼ = √(−2·ln Rⱼ) mit Rⱼ = \|⟨e^{iφⱼ,c}⟩\| |
 | ρⱼₖ | mittlerer Phasenzeiger ⟨e^{−ikφⱼ,c}⟩ über alle Zyklen aller gültigen Läufe einer Konfiguration, Läufe gleich gewichtet; ρ₁ₖ = 1 |
@@ -1059,6 +1059,20 @@ daraus F_min − ⟨N⟩, N_k, γ₁, F_max, A, dieselben Größen je Zelle. (8)
 Modulzeiger Ĉⱼ,ₖ (k = 1, 2) aus den gemittelten Zellzeigern (A9.13). Die Schritte 3–5 und die Mittelung
 über Läufe sind linear und vertauschen mit der Summe über Module; die Superposition bleibt deshalb
 erhalten, wenn Einzelmodul- und Kombinationsläufe identisch verarbeitet werden.
+
+**Zählfenster der Indeximpulse zu Schritt (3).** Je Lauf und bewegtem Nichtreferenzmodul wird die Fensterart
+einmal bestimmt. Dazu werden die Flanken in den vollständigen, regulären Referenzintervallen
+$[r_c,r_{c+1})$ des Auswertefensters zunächst in Phasen umgerechnet. Liegt deren zirkuläre mittlere Phase
+im Kreisabstand strikt unter 90° von 0°, gilt für die Flankenzählung um $r_c$ das halboffene Fenster
+$[(r_{c-1}+r_c)/2,(r_c+r_{c+1})/2)$. Beide Nachbarintervalle müssen regulär sein. Die vorherige Flanke
+darf aus dem aufgezeichneten Vorlauf stammen. Fehlt eine gültige Nachbarflanke, entfällt dieser Zyklus
+für die gemeinsame Auswertung. Bei einem Kreisabstand ab 90°, einschließlich der Phasen 90° und 270°, gilt das Vorwärtsfenster
+$[r_c,r_{c+1})$. Für die Diagnose eines leeren Indexkanals gilt ebenfalls das Vorwärtsfenster.
+Eine Flanke auf einer gemeinsamen Grenze zählt zum späteren Fenster. Für jedes vollständige Zählfenster
+wird genau eine Flanke erwartet. Fehlende oder zusätzliche Flanken werden dem betreffenden Modul als
+Indexfehler zugerechnet und der Zyklus wird verworfen. Alle Phasenzeiger einschließlich des Referenzzeigers
+verwenden dieselben akzeptierten Zyklen. Resampling und Kraftintegration erfolgen über das ursprüngliche
+Referenzintervall. Die einmal bestimmte Fensterart gilt auch für die Ermittlung der Einregelzeit.
 
 ### A9.5 Bootstrap und Freiheitsgrade
 

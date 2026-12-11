@@ -43,6 +43,8 @@ MITTEL_BEDEUTUNG = {        # version_stufe1 → Bedeutung von N_mittel, N_mitte
     'stufe1-0.1': 'Phasenmittel: Gleichanteil der Mittelkurve, Zyklen gleich gewichtet (alte Bedeutung, vor '
                   'Korrektur B; bei ungleichen Periodendauern nicht das Zeitmittel nach A1)',
     'stufe1-0.2': 'Zeitmittel nach A1 über die akzeptierten Zyklusintervalle aus den Rohzeiten',
+    'stufe1-0.3': 'Zeitmittel nach A1 wie stufe1-0.2 (geändert ist nur die Zuordnung der Indeximpulse)',
+    'stufe1-0.4': 'Zeitmittel nach A1 wie stufe1-0.2 (gemeinsame Zählfenstergrenzen nach A9.4)',
     'ebene_h-0.1': 'Generator Ebene H: Gleichanteil des Modells (gleiche Periodendauern, Zeit- gleich Phasenmittel)',
     'teil_b': 'Einzelmodulläufe aus Teil B (nur Harmonische)',
 }

@@ -5,7 +5,9 @@ Re Σ_k Aⱼ·e^{−ikδⱼ}·e^{−ikφⱼ,c}·N_c,k⁽ʲ⁾·e^{ikθ} bei, θ 
 Modul j im Lauf Lⱼ). Die Zeitreihe umfasst Rampe (Amplitudenhülle (1 − cos(πt/T_r))/2, Entwicklungsmodell statt einer
 Frequenzrampe), Einschwingzeit, das Auswertefenster mit n_zyklen Zyklen und einen kurzen Auslauf. Die lineare Kette
 wirkt auf die Harmonischen, eine Kettenkennlinie danach im Zeitbereich, weißes Rauschen je Abtastwert, ADC mit
-Vollausschlag (G5) und ganzzahligen Rohwerten. Indexzeitstempel auf dem Raster des Zeitgebers (f_takt). Eine Zelle,
+Vollausschlag (G5) und ganzzahligen Rohwerten. Indexzeitstempel auf dem Raster des Zeitgebers (f_takt); Impulse mit
+mittlerer Indexphase über 270° liegen vor der Flanke von Modul 1. Die Periodenzuordnung gilt für den ganzen Lauf,
+sodass der Jitter die Impulsfolge auch nahe 0° und 270° stetig verschiebt. Eine Zelle,
 deren lineare Kraft unter null fiele, wird bei null abgeschnitten (Abheben ohne Stoßdynamik; nur Regelprüfung).
 
 Die Abtastrate folgt aus A6 für f und k_max des Prüffalls: f_s ≥ π·k_max·f/√(2·10⁻³), aufgerundet auf 10 Hz.
@@ -15,7 +17,7 @@ import numpy as np
 from .. import konventionen as kv, rohdaten
 from . import ebene_h
 
-VERSION = 'ebene_z-0.1'
+VERSION = 'ebene_z-0.3'
 
 
 def abtastrate(f, kmax, reserve=1.0):
@@ -100,7 +102,9 @@ def zeitreihe(modell, g, i, spec, rng, kalib, f_s, T_r=0.5, T_e=0.5, f_takt=1e6,
         if not g['bew'][j]:
             idx[f'index_modul{j + 1}'] = np.zeros(0)
             continue
-        tj = t_c + np.mod(phi[j], 360.0) / 360.0 * T if g['art'] == 'K' else t_c
+        # Ungewickelte Zyklusphasen aus Ebene H; mittlere Lage einmal auf (−90°, 270°] abbilden.
+        umdrehungen = np.ceil((basis[j] - 270.0) / 360.0)
+        tj = t_c + (phi[j] - 360.0 * umdrehungen) / 360.0 * T if g['art'] == 'K' else t_c
         if 'indexfehler' in ereig and ereig['indexfehler'].get('modul', 2) == j + 1:
             tj = np.delete(tj, n_vor + Nz // 2)                     # ein fehlender Impuls mitten im Fenster
         tj = tj[(tj >= 0) & (tj < t[-1])]

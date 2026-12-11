@@ -6,7 +6,9 @@ identisch.
     Kombinationsläufen, Modul j in Lⱼ; Referenzläufe: virtueller Takt f_soll ab Fensterbeginn); Fensterbeginn
     t_rampe_ende + t_e (halber Zeitgebertakt Toleranz), die ersten n_zyklen_fenster Zyklen; nur vollständige,
     regelmäßige Zyklen (Periode im Bereich 0,5…1,5·T); eine fehlende oder überzählige Flanke zählt als Indexfehler,
-    der betroffene Zyklus geht nicht ein. (4) Lineares Resampling jedes Zyklus auf N_θ = 2000 Stützstellen.
+    der betroffene Zyklus geht nicht ein. Die Impulse der übrigen Module werden je Zyklus im Fenster 0°…360° nach
+    der Bezugsflanke gezählt; liegt die mittlere Indexphase näher als 90° an 0°, zwischen den Mitten der benachbarten Referenzperioden
+    (A1, A9.4). (4) Lineares Resampling jedes Zyklus auf N_θ = 2000 Stützstellen.
     (5) Mittelkurve je Lauf, DFT, Harmonische bis k_voll (die Bandbegrenzung auf k_max erfolgt in Stufe 2).
     (6) ⟨N⟩, Zellgrößen, Indexphasen der übrigen Module je Zyklus (φⱼ,c = 360°·(tⱼ − t₁)/T_c), Zeiger
     Σ_c e^{−ikφⱼ,c}, zirkuläres Mittel und Jitter, Fünftel, Rohextrema des ganzen Laufs aus den kalibrierten
@@ -21,12 +23,15 @@ weder in Zähler noch Nenner ein. Für die Fünftel gilt dasselbe über die erst
 Zyklen. Die phasensynchrone Mittelkurve (Zyklen gleich gewichtet) und ihre Harmonischen bleiben davon getrennt.
 Bis stufe1-0.1 war ⟨N⟩ der Gleichanteil dieser Mittelkurve (Phasenmittel), bei ungleichen Periodendauern eine andere
 Größe; die Version steht in jeder Laufzusammenfassung (version_stufe1, zusammenfassung.MITTEL_BEDEUTUNG).
+Bis stufe1-0.2 zählte das Fenster immer ab der Bezugsflanke (bei Indexphasen um 0° galten Impulse durch den Jitter
+als fehlend oder überzählig), und der Zeiger des Bezugsmoduls lief auch über verworfene Zyklen (Korrektur vom
+10.12.2026).
 """
 import numpy as np
 
 from . import formate, konventionen as kv, rohdaten, zusammenfassung as zf
 
-VERSION = 'stufe1-0.2'
+VERSION = 'stufe1-0.4'
 
 
 def zeitintegrale(t, F, grenzen):
@@ -54,12 +59,55 @@ def _kal_zellen(kal):
                                                                        float))
 
 
-def _zyklusphasen(idx_j, a, b):
-    """Index von Modul j im Zyklus [a, b): Phase in Grad, nan wenn kein oder mehr als ein Impuls."""
-    sel = idx_j[(idx_j >= a) & (idx_j < b)]
-    if sel.size != 1:
-        return np.nan, sel.size
-    return 360.0 * (sel[0] - a) / (b - a), 1
+def _referenzflanken(idx, T, start):
+    """Reguläre Bezugsflanken und Anzahl kurzer Zusatzflanken nach jeder behaltenen Flanke, auch im Vorlauf."""
+    behalten = []
+    erste = idx.searchsorted(start)
+    for i, t in enumerate(idx):
+        # Die erste Flanke im Auswertefenster ist sein Anker, auch bei einer kurzen Zusatzflanke im Vorlauf.
+        if i == erste and behalten and t - idx[behalten[-1]] < 0.5 * T:
+            behalten.pop()
+        if not behalten or t - idx[behalten[-1]] >= 0.5 * T:
+            behalten.append(i)
+    return idx[behalten], np.diff([*behalten, len(idx)]) - 1
+
+
+def _zentriertes_fenster(ticks, referenz, zyklen):
+    """Einmal je Modul aus allen Flanken in den regulären Vorwärtsintervallen des Auswertefensters (A9.4)."""
+    position = ticks.searchsorted(referenz)
+    lage = [(ticks[position[c]:position[c + 1]] - referenz[c]) / (referenz[c + 1] - referenz[c]) for c in zyklen]
+    lage = np.concatenate(lage) if lage else np.empty(0)
+    if not lage.size:
+        return False
+    # Positiver Realteil entspricht einem Kreisabstand < 90°. cos(π/2) und Summen an der Grenze runden.
+    realteil = np.cos(2 * np.pi * lage).mean()
+    return realteil > 8 * np.finfo(float).eps
+
+
+def _indexphasen(idx_j, ref, zyklen, T, f_takt):
+    """Phase und Flankenzahl je Referenzintervall. −1 bezeichnet ein unvollständiges Zählfenster."""
+    if len(ref) < 2:
+        return np.empty(0), np.empty(0, dtype=np.int64)
+    referenz = np.rint(ref * f_takt).astype(np.int64)
+    ticks = np.rint(idx_j * f_takt).astype(np.int64)
+    dauer = np.diff(ref)
+    regulaer = (dauer >= 0.5 * T) & (dauer <= 1.5 * T)
+    if _zentriertes_fenster(ticks, referenz, zyklen):
+        # Erster Tick auf oder rechts der Mitte. Benachbarte Fenster teilen exakt denselben Schnittindex.
+        mitten = referenz[:-1] + (np.diff(referenz) + 1) // 2
+        schnitte = ticks.searchsorted(mitten)
+        links = np.r_[0, schnitte[:-1]]
+        rechts = schnitte
+        voll = regulaer & np.r_[False, regulaer[:-1]]
+    else:
+        schnitte = ticks.searchsorted(referenz)
+        links, rechts = schnitte[:-1], schnitte[1:]
+        voll = regulaer
+    anzahl = np.where(voll, rechts - links, -1)
+    einzeln = anzahl == 1
+    phase = np.full(len(dauer), np.nan)
+    phase[einzeln] = 360.0 * (idx_j[links[einzeln]] - ref[:-1][einzeln]) / dauer[einzeln]
+    return phase, anzahl
 
 
 def _t_phi(phasen, starts, t_rampe, s_j):
@@ -117,46 +165,46 @@ def laufzusammenfassung(laufdatei, kalibrierung, teil_b=None, k_voll=None, profi
         out['min_roh_zellen'], out['max_roh_zellen'] = F.min(1), F.max(1)
         ts = P['t_rampe_ende'] + P['t_e']
         Nz = int(P['n_zyklen_fenster'])
-        tol = 0.5 / E.get('f_takt', 1e6)
+        f_takt = E.get('f_takt', 1e6)
+        tol = 0.5 / f_takt
         idx_fehler = np.zeros(3, np.int64)
+        referenz = np.empty(0)
+        zyklen = []
         if ref is not None and f'index_modul{ref}' in daten:
-            idx = np.asarray(daten[f'index_modul{ref}'], float)
-            sel = idx[idx >= ts - tol]
-            grenzen = []
-            gezaehlt, i = 0, 0
-            while gezaehlt < Nz and i + 1 < sel.size:
-                per = sel[i + 1] - sel[i]
-                if per < 0.5 * T:                                        # überzählige Flanke
-                    idx_fehler[ref - 1] += 1
-                    sel = np.delete(sel, i + 1)
-                    continue
-                if per > 1.5 * T:                                        # fehlende Flanke(n): Zyklen fallen aus
+            referenz, zusatz = _referenzflanken(np.asarray(daten[f'index_modul{ref}'], float), T, ts - tol)
+            gezaehlt = 0
+            for i in range(referenz.searchsorted(ts - tol), len(referenz)):
+                if gezaehlt >= Nz:
+                    break
+                idx_fehler[ref - 1] += zusatz[i]
+                if i + 1 == len(referenz):
+                    break
+                per = referenz[i + 1] - referenz[i]
+                if per > 1.5 * T:                                        # fehlende Flanke(n)
                     m = int(round(per / T))
                     idx_fehler[ref - 1] += m - 1
                     gezaehlt += m
                 else:
-                    grenzen.append((sel[i], sel[i + 1]))
+                    if referenz[i + 1] <= t[-1]:
+                        zyklen.append(i)
                     gezaehlt += 1
-                i += 1
-        elif ref is None:
-            grenzen = [(ts + c * T, ts + (c + 1) * T) for c in range(Nz)]
+        if ref is None:
+            grenzen = [(ts + c * T, ts + (c + 1) * T) for c in range(Nz) if ts + (c + 1) * T <= t[-1]]
         else:
-            grenzen = []
-        grenzen = [g for g in grenzen if g[1] <= t[-1]]
-        # Phasen der übrigen Module je Zyklus
+            grenzen = [(referenz[c], referenz[c + 1]) for c in zyklen]
         andere = [j for j in bew if j != ref and f'index_modul{j}' in daten]
-        phi = {j: np.zeros(len(grenzen)) for j in bew}
+        phi = {j: np.full(len(grenzen), 0.0 if j == ref else np.nan) for j in bew}
         gut = np.ones(len(grenzen), bool)
+        phasen_alle = {}
         for j in andere:
             idx_j = np.asarray(daten[f'index_modul{j}'], float)
-            for c, (a, b) in enumerate(grenzen):
-                p, anz = _zyklusphasen(idx_j, a, b)
-                if anz != 1:
-                    idx_fehler[j - 1] += abs(anz - 1)
-                    gut[c] = False
-                phi[j][c] = p
+            phasen_alle[j], anz = _indexphasen(idx_j, referenz, zyklen, T, f_takt)
+            phi[j] = phasen_alle[j][zyklen]
+            anz = anz[zyklen]
+            idx_fehler[j - 1] += np.abs(anz[anz >= 0] - 1).sum()
+            gut &= anz == 1
         grenzen = [g for g, ok in zip(grenzen, gut) if ok]
-        for j in andere:
+        for j in bew:                                                   # auch das Bezugsmodul: dieselben Zyklen
             phi[j] = phi[j][gut]
         n_zyklen = len(grenzen)
         out['index_fehler'] = idx_fehler
@@ -198,12 +246,10 @@ def laufzusammenfassung(laufdatei, kalibrierung, teil_b=None, k_voll=None, profi
                     out['fuenftel_zeiger'][1, j - 1] = np.exp(-1j * ph[n_zyklen - nf:]).sum()
             # Einregelzeit der Phasen (geregelte Module 2, 3 im Kombinationslauf)
             if art == 'K':
-                idx1 = np.asarray(daten['index_modul1'], float)
-                ab = idx1[(idx1 >= P['t_rampe_ende'] - tol) & (idx1 < grenzen[-1][1] + tol)]
+                ab = (referenz[:-1] >= P['t_rampe_ende'] - tol) & (referenz[1:] <= grenzen[-1][1])
                 for j in andere:
-                    idx_j = np.asarray(daten[f'index_modul{j}'], float)
-                    ph_all = np.array([_zyklusphasen(idx_j, a, b)[0] for a, b in zip(ab[:-1], ab[1:])])
-                    tphi[j - 1] = _t_phi(ph_all, ab[:-1], P['t_rampe_ende'], (pm[j - 1], sg[j - 1]))
+                    tphi[j - 1] = _t_phi(phasen_alle[j][ab], referenz[:-1][ab], P['t_rampe_ende'],
+                                         (pm[j - 1], sg[j - 1]))
             out['t_phi'] = tphi
         f_mittel = (1.0 / np.mean([b - a for a, b in grenzen])) if (grenzen and ref is not None) else f_soll
     else:
