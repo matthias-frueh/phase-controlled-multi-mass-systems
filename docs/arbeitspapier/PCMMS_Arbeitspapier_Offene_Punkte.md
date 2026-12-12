@@ -2,7 +2,7 @@
 
 Historischer Ausgangsstand: 05.09.2026 · Quelle: PCMMS_Dissertation_v2.tex, **97 Seiten**
 · Abgleich mit den Nachträgen vom 2. Oktober 2026: Abschnitt am Ende (03.10.2026) · Abgleich vom 10.11.2026 (Berichtigung zu Anhang C, Literaturprüfung): Abschnitt dahinter
-· Nachtrag vom 16.11.2026 (erzeugende Skripte zu den Abschnitten 9.7 und 9.8): letzter Abschnitt
+· Nachtrag vom 16.11.2026 (erzeugende Skripte zu den Abschnitten 9.7 und 9.8) · Stand zu Nr. 45 und 46 vom 11.12.2026 am Ende
 
 ## Erledigt (05.09.2026)
 
@@ -220,3 +220,7 @@ sich.
     Weiter ohne erzeugendes Skript im Repository: die Dämpfungstabelle des Abschnitts 9.8 (Tabelle 9.9, Rechnung an
     vier Regimepunkten) und die Abbildungen 9.5 und 9.6 (`Plots/sinus_kollaps.pdf`, `Plots/sens_k.pdf`; berührt
     Punkt 33).
+
+## Nachtrag 11.12.2026 — Literatur zu § 2.2
+
+Nr. 45 ist mit der Berichtigung in Anhang C erledigt. Zu Nr. 46 ist die Dreimassenstudie von Korendiy et al. (2026) in § 2.2 und im Literaturverzeichnis aufgenommen. Die weiteren Titel aus Nr. 42 und 46 bleiben offen.

@@ -65,7 +65,7 @@ In der Reihenfolge des Wegweisers; der Literaturabgleich folgt in C:
    Mittelwertverschiebung: Artefakt des damaligen Kontaktmodells.
 
 Vertiefung: [README, „Simulationsstand“](README.md#simulationsstand) mit Parametersatz, Befunden und Aufrufen.
-Dann das [Arbeitspapier v2.5](docs/arbeitspapier/README.md) – wer nicht alle 112 Seiten liest: Kurzfassung,
+Für den gezielten Einstieg ins [Arbeitspapier v2.5 (PDF)](docs/arbeitspapier/PCMMS_Arbeitspapier_v2_5.pdf) empfehlen sich die Kurzfassung,
 „Status und Versionshinweis“, Kapitel 1 (mit „Beitrag dieser Arbeit“), Kapitel 9 (Simulationsstudie), Kapitel 10
 (Artefaktanalyse) und Kapitel 12 (Fazit). Symbole und Definitionen stehen im
 [Formelverzeichnis v2.8](docs/formelverzeichnis/README.md) (36 Seiten, zum Nachschlagen).
@@ -199,7 +199,7 @@ Vorrang bei Widerspruch:
 
 | Gegenstand | Gültig | Hinweis |
 |---|---|---|
-| Arbeitspapier | [v2.5](docs/arbeitspapier/PCMMS_Arbeitspapier_v2_5.pdf), 16.10.2026 | PDF am 02.11.2026 neu gesetzt, 112 Seiten; die Berichtigung vom 10.11.2026 zu Anhang C steht im [README des Ordners](docs/arbeitspapier/README.md), nicht im PDF |
+| Arbeitspapier | [v2.5 (PDF)](docs/arbeitspapier/PCMMS_Arbeitspapier_v2_5.pdf), 16.10.2026 | Der Literaturnachtrag vom 11.12.2026 enthält die Berichtigung in Anhang C. |
 | Symbol- und Formelverzeichnis | [v2.8](docs/formelverzeichnis/PCMMS_Formelverzeichnis_v2_8.pdf), 16.10.2026 | PDF am 02.11.2026 neu gesetzt, 36 Seiten |
 | Präregistrierung | [Juni 2026](docs/praeregistrierung_2026-06.md), Arbeitsfassung | für die Messkampagne liegt v2 als [Entwurf](docs/praeregistrierung_v2_entwurf.md) vor |
 | Exposé | [September 2026](docs/expose_2026-09.md) | ersetzt die Fassungen Mai und Juli 2026 |
