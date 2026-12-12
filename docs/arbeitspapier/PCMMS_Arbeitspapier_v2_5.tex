@@ -379,6 +379,8 @@ Fassungen v2.3 und v2.4 zurückziehen.
 Der Literaturnachtrag vom 11.~Dezember 2026 ergänzt den Vergleich mit
 der Modellstudie von Korendiy et al.\ in Abschnitt~\ref{sec:stand-phasen}
 und berichtigt den September-Suchbefund in Anhang~\ref{app:recherche}.
+Weitere 16 Quellen ordnen Kontaktmodelle, Messverfahren, Reibantriebe
+und gerichteten Transport in Kapitel~\ref{chap:stand} und Anhang B ein.
 
 \clearpage
 
@@ -723,6 +725,14 @@ mehrerer Massen und der Kraftmessung an schwingungsangeregten Systemen.
 Sie beansprucht, die für die Fragestellung nächstliegenden Arbeiten zu
 benennen, nicht das Feld auszuschöpfen.
 
+Für periodisch angeregte Systeme beschreiben Flach et al.\ und die
+Übersicht von Denisov et al.\ die Rolle stromumkehrender Symmetrien
+für gerichteten Transport \cite{FlachYevtushenkoZolotaryuk2000,DenisovFlachHanggi2014}.
+Eine mittlere Geschwindigkeit hängt dort auch vom Anfangsensemble und
+den erreichbaren Zuständen ab. Im ruhenden PCMMS-Versuch ist die
+ortsgebundene Antwort von Interesse, insbesondere die innerhalb eines
+Zyklus übertragene Normalkraft.
+
 \section{Mehrkörperdynamik und phasengesteuerte Anregung}
 \label{sec:stand-phasen}
 
@@ -761,6 +771,11 @@ kreisförmige Bahnen. Im hier untersuchten Dreimassenfall stellt man
 die relativen Phasen dreier innerer Massen ein und wertet die Wellenform
 der normalen Kontaktkraft an der Auflage aus.
 
+Eine zweite Studie von Korendiy et al.\ bewertet an zwei gleitenden Modulen
+mit Unwuchterregern die mittlere Fahrgeschwindigkeit und den Effektivwert
+der Antriebsmomente. Eine Mindestreserve der Normalkraft begrenzt die
+zulässigen Betriebszustände \cite{korendiy2026speed}.
+
 In der Haptik werden mehrere exzentrische
 Rotationsmassen phasensynchronisiert betrieben, um gezielt
 asymmetrische Beschleunigungsverläufe zu erzeugen. Für diese Angabe
@@ -779,12 +794,21 @@ Bewegung vorgeben, Kontaktkraft als Ergebnis --- ist dort ein
 etablierter Entwurfsgedanke, einschließlich nachgiebiger Kontakte und
 Kontaktverlust.
 
-Der Zweck ist in diesen Anwendungen jedoch durchweg ein anderer als hier.
-Gesteuert wird auf den Betrag der resultierenden Kraft, auf deren
-Richtung, auf die Bahn des Arbeitsorgans, auf einen
-wahrnehmungsbezogenen Reiz oder auf die Fortbewegung eines Körpers. Die Kraft an der
-Auflagefläche und insbesondere die statistische Form ihres Zeitverlaufs
-sind dabei nicht die Zielgröße, sondern eine Begleiterscheinung.
+Auch bei Kapselsystemen bestimmt die äußere Kopplung die beobachtete
+Bewegung. Zigelman et al.\ modellieren eine passiv schwingungsgetriebene
+Kapsel mit richtungsabhängiger Dämpfung \cite{ZigelmanEtAl2026}.
+Wang et al.\ vergleichen Modell und Versuche für eine magnetisch
+angeregte Kapsel unter Fluid- und Wandeinfluss \cite{WangEtAl2026Capsule}.
+
+Am Reibkontakt können phasenversetzte Normal- und Tangentialbewegungen
+die gemittelte tangentiale Reibung richtungsabhängig verändern
+\cite{PopovLi2018,MadatovLiPopov2026}. Der frühere Konferenzbeitrag
+von Madatov et al.\ skizziert das Aktuatorprinzip
+\cite{MadatovLiPopov2025AIP}. Die hier ausgewertete Größe ist dagegen
+der zeitliche Verlauf der normalen Auflagekraft.
+
+Die genannten Anwendungen steuern unter anderem die Erregerkraft, die Bahn
+des Arbeitsorgans, die Reibung oder die Fortbewegung eines Körpers.
 
 \section{Unilateraler Kontakt und Vibro-\allowbreak Impact-Verhalten}
 \label{sec:stand-kontakt}
@@ -825,6 +849,21 @@ einen Schwingerreger oder durch Rauschen --- und die Vorspannung durch
 ein aufgelegtes Gewicht erzeugt. Die veränderten Parameter sind
 Anregungsniveau und Anregungsfrequenz. Die innere Konfiguration des
 belasteten Körpers ist kein Freiheitsgrad des Versuchs.
+
+Wie sich ein einseitiger Kontakt experimentell identifizieren lässt,
+zeigen Tian et al.\ an einem Stoßoszillator mit elastischem Anschlag.
+Sie passen unter anderem Steifigkeit, Dämpfung und Spalt an gemessene
+Schwingungsantworten an \cite{tian2026impact}.
+
+Die tangentiale Dynamik spielt bei Reibantrieben eine eigene Rolle.
+Mao et al.\ untersuchen den Einfluss der Dynamik in der Kontaktebene
+auf die Reibungsminderung durch Normalschwingungen \cite{MaoEtAl2017}.
+Teidelt et al.\ vergleichen den dynamischen Kontakt eines
+Stick-Slip-Mikroantriebs mit Messungen \cite{TeideltEtAl2012}.
+Beim Coulomb-Oszillator von Papangelo und Ciavarella kann eine
+quasistatische Näherung die Verschiebungsspitzen besser treffen als
+die Geschwindigkeitsspitzen \cite{PapangeloCiavarella2015}. Der
+Vergleich eines Kontaktmodells hängt damit von der gewählten Messgröße ab.
 
 Im Liftoff-Bereich ist das Modell dieser Arbeit ein Impact-Oszillator
 unter Fußpunkterregung. Hüpfzustände, koexistierende Zustände und
@@ -900,6 +939,12 @@ eines Anregungszyklus vollständig abhebt und wieder eintritt. Die
 ist eine Annahme und keine abgesicherte Eigenschaft. Auf diesen Punkt
 kommt die Arbeit in der Diskussion der Grenzen zurück.
 
+Battista et al.\ regen einen Kraftaufnehmer mit einem Impulshammer an
+und bestimmen, wie sich Zusatzmassen auf seinen Frequenzgang auswirken
+\cite{battista2026transducers}. Für die geplanten PCMMS-Messungen ist
+der Frequenzgang der eingebauten Messkette einschließlich Auflage und
+Träger zu bestimmen.
+
 \section{Statistischer Nachweis kleiner Signale}
 
 Der Nachweis kleiner Signale in verrauschter Umgebung wird üblicherweise
@@ -974,11 +1019,11 @@ Information in der Abweichung liegt, ist bei Wakou, Ochiai und Isobe
 ausgesprochen \cite{wakou2008}; bei Rigaud und Perret-Liaudet wird das
 Mittel durch die äußere Vorspannung gesetzt. In den gesichteten Arbeiten
 wurde nicht gefunden, dass eine so festgelegte Größe als Prüfmittel gegen
-die eigene Messkette dient. Metrologie- und Wägetechnikliteratur ist noch
-nicht ausgewertet; dort liegt die Verwendung einer bekannten Last als
-Kontrolle nahe, etwa bei der statischen Kalibrierung mit Gewichtsstücken.
-Die Suchbegriffe der Recherche decken außerdem Haptik, vibrationsgetriebene
-Roboter, Impact-Oszillatoren und dynamisches Wägen nicht ab.
+die eigene Messkette dient. Die im Dezember ergänzten Einzelarbeiten zu
+Kapseln, Stoßoszillatoren und dynamischer Kraftmessung erweitern die
+Vergleichsbasis. Eine systematische Recherche zur Metrologie und
+Wägetechnik, insbesondere zur Nutzung bekannter Lasten als Kontrolle,
+steht aus.
 
 Der Beitrag der Arbeit ist damit methodisch und eng begrenzt. Sie
 verbindet bekannte Elemente zu einem Messrahmen, in dem eine
@@ -5635,6 +5680,17 @@ der Phasenebene im $1^\circ$-Raster stiege von $4{,}24$ auf $35{,}3\,\%$
 (starre Auflage: $76{,}6\,\%$). Das ist bei der Übertragung auf die
 Auslegung der Apparatur zu beachten.
 
+Für einen isolierten Stoß mit Potenzgesetz gibt Feng analytische
+Vergleichswerte für Eindringtiefe und Restitution an
+\cite{Feng2026PhaseSpace} (Preprint). Feng wertet die Rückkehr zur
+Eindringtiefe null aus. Im hier verwendeten Kontaktgesetz kann die
+Normalkraft bereits bei positiver Eindringtiefe verschwinden. Ein
+Vergleich der Restitution erfordert dieselbe Ablösebedingung.
+Eine weitere Arbeit behandelt Energiedissipation und adaptive Dämpfung
+beim Kontakt nichtkugeliger Partikel \cite{Feng2026EnergyPhase}.
+Hier wird sie nach dem Verlagsabstract als räumlicher Nachbarfall
+eingeordnet.
+
 \section{Numerik}
 \label{sec:anh-numerik}
 
@@ -5673,6 +5729,12 @@ Profilgeschwindigkeit, und der Schwerpunkt startet je nach Konfiguration
 mit bis zu $0{,}24\,\mathrm{m/s}$. Einschwingdauern und Periodenangaben
 der Festschritt-RK4 im Liftoff-Bereich sind nicht belastbar; dafür ist
 ein ereignisgenauer Löser nötig (\texttt{code/ereignisloeser.py}).
+
+Ein zweiter Preprint von Feng leitet über eine Energiekoordinate und
+eine Zeittransformation eine Schranke für den kritischen Zeitschritt
+eindimensionaler Kontaktmodelle ab \cite{Feng2026Harmonic}. Für den
+periodisch erzwungenen Kontakt mit Ablösung und Wiedereintritt ist die
+Konvergenz am gekoppelten System zu prüfen.
 
 \section{Verifikation}
 
@@ -5808,10 +5870,12 @@ sinnvoll, deutscher Form:
 
 \section{Verifikation je Eintrag}
 
-Das Literaturverzeichnis enthält 22 Literaturquellen und einen
+Das Literaturverzeichnis enthält 38 Literaturquellen und einen
 gesonderten Nachweis für den Repository-Stand \cite{frueh2026repo}.
 Zu den 21 Quellen der Septemberfassung kam die am 10.~November
-geprüfte Studie von Korendiy et al.\ hinzu. Als verifiziert gilt ein Eintrag, wenn Autoren,
+geprüfte Dreimassenstudie von Korendiy et al.\ hinzu. Im Dezember wurden
+16 weitere Titel aufgenommen, darunter zwei arXiv-Preprints.
+Als verifiziert gilt ein Eintrag, wenn Autoren,
 Titel, Erscheinungsort und Jahr auf der Seite des Verlags oder
 Repositoriums bestätigt sind und, soweit vergeben, der DOI aufgelöst
 wurde. Die Prüfung belegt diese Angaben, nicht die Vollständigkeit der
@@ -5851,7 +5915,7 @@ Felder im Literaturverzeichnis.
     \hline
   \end{tabular}%
 }
-  \caption{Verifikationsstand aller Literatureinträge.}
+  \caption{Verifikationsstand der Septemberfassung und der im November geprüften Dreimassenstudie.}
   \label{tab:verifikation}
 \end{table}
 
@@ -5864,9 +5928,19 @@ sind als zu prüfen markiert und nicht ergänzt, weil die Angaben im
 Projekt nicht belegt sind. Für Perret-Liaudet/Rigaud 2003 T.\,2 sind
 Seiten und DOI aus dem Formelverzeichnis v2.7 übernommen. Die
 13 Einträge des Literaturabgleichs vom 12.~September 2026 (Ratchet- und
-Tribologieliteratur, Kontaktmodelle, Kapselroboter) sind weder im
-Literaturverzeichnis noch in Kapitel~\ref{chap:stand} enthalten; vor einer
-Übernahme sind sie gegen die Primärquellen zu prüfen.
+Tribologieliteratur, Kontaktmodelle, Kapselroboter) waren im Oktober
+zur Primärquellenprüfung vorgemerkt. Sie sind im Dezember-Nachtrag
+zusammen mit drei weiteren Arbeiten aufgenommen.
+
+\paragraph{Quellenstand der 16 weiteren Einträge (Dezember 2026).}
+Die Primärnachweise sind im Literaturverzeichnis über ihre DOI
+verknüpft. Zwei Beiträge von Feng sind als Preprints ausgewiesen
+\cite{Feng2026PhaseSpace,Feng2026Harmonic}. Für Fengs Journalbeitrag
+zu nichtkugeligen Partikeln und den Konferenzbeitrag von Madatov et al.\
+stützt sich die inhaltliche Einordnung auf den jeweiligen Verlagsabstract
+\cite{Feng2026EnergyPhase,MadatovLiPopov2025AIP}. Für die übrigen Titel
+wurden die herangezogenen Passagen der Verlags- oder Autorenfassung
+geprüft.
 
 \section{Frühere Angaben und spätere Berichtigung}
 
@@ -5907,10 +5981,10 @@ Die Aussage in Kapitel~\ref{chap:stand}, die dort beschriebene
 Konstellation sei in den gesichteten Arbeiten nicht gefunden worden, ist
 mit dem hier dokumentierten Umfang zu lesen: eine gezielte Suche entlang von vier
 Begriffsfeldern, verifiziert auf Verlagsseiten, ohne systematische
-Datenbankabfrage. Die Suchbegriffe decken Haptik, vibrationsgetriebene
-Roboter und Kapselsysteme, Impact-Oszillatoren und Grazing, dynamisches
-Wägen und Metrologie nicht ab, obwohl Kapitel~\ref{chap:stand} mehrere
-dieser Nachbarstränge selbst nennt. Eine Lücke ist damit nicht
+Datenbankabfrage. Die ursprünglichen Suchbegriffe deckten Haptik,
+Kapselsysteme, Impact-Oszillatoren und Grazing sowie dynamisches Wägen
+und Metrologie nur unzureichend ab. Die im Dezember ergänzten
+Einzelvergleiche erweitern den Quellenbestand in mehreren dieser Gebiete. Eine Lücke ist damit nicht
 belegt; Kapitel~\ref{chap:stand} formuliert die Konstellation deshalb als
 Suchbefund. Vor einer Einreichung wäre die Recherche in mindestens einer
 bibliografischen Fachdatenbank mit dokumentierter Suchstrategie zu

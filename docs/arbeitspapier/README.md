@@ -2,7 +2,7 @@
 
 **Wellenformstatistik der unilateralen Kontaktkraft in phasenkontrollierten Mehrmassensystemen** – Messrahmen, numerische Referenzfälle und Artefaktkontrolle. Prä-experimentelles Arbeitspapier, Stand 16.10.2026 mit Literaturnachtrag vom 11.12.2026; eigene Messdaten liegen nicht vor.
 
-- PDF: [`PCMMS_Arbeitspapier_v2_5.pdf`](PCMMS_Arbeitspapier_v2_5.pdf) – Lesefassung mit dem Literaturvergleich zu Korendiy et al. (2026) in § 2.2, der Berichtigung in Anhang C und den Nachträgen
+- PDF: [`PCMMS_Arbeitspapier_v2_5.pdf`](PCMMS_Arbeitspapier_v2_5.pdf) – Lesefassung mit den Literaturvergleichen in Kapitel 2 und Anhang B, dem Prüfstand in Anhang C und den Nachträgen
   vom 2. und 3. Oktober 2026 (begrenzte Aussagen, Literatur- und Rückzugsvermerke, offene Hardwareentscheidungen,
   Profilasymmetrie und Harmonische). PDF und Quelltext stimmen überein.
 - Quelle: `PCMMS_Arbeitspapier_v2_5.tex`, `references.bib`, Abbildungen in `Plots/`
@@ -16,7 +16,7 @@
 **Redaktioneller Neusatz (02.11.2026).** Die PDF wird mit pdfLaTeX und eingebetteten Type-1-Schriften neu erzeugt,
 um die auf Android beobachteten Buchstabenausfälle in Überschriften zu beheben. Unicode-Zuordnungen der
 Schriften unterstützen Kopieren und Suchen. Schreibweise „gaußsches Rauschen“ korrigiert; Fachstand und Version bleiben v2.5.
-Der Neusatz vom 02.11.2026 umfasste 112 statt 114 Seiten. Mit dem Literaturnachtrag vom 11.12.2026 umfasst die Lesefassung 113 Seiten.
+Der Neusatz vom 02.11.2026 umfasste 112 statt 114 Seiten. Mit dem Literaturnachtrag vom 11.12.2026 umfasst die erweiterte Lesefassung 116 Seiten.
 Deutsche Passagen verwenden deutsche Trennmuster (ngerman) mit Ausnahmen für Zusammensetzungen wie
 Kontakt-eigenfrequenz. Abstract, englische Suchbegriffe und Literaturtitel verwenden englische Trennmuster;
 deutsche Literaturvermerke bleiben als Deutsch ausgezeichnet.
@@ -25,7 +25,7 @@ deutsche Literaturvermerke bleiben als Deutsch ausgezeichnet.
 auffindbar. Eine Arbeit von Korendiy et al. aus diesem Jahr besteht (Vibroengineering Procedia 62, S. 41–50,
 DOI 10.21595/vp.2026.26165, erschienen am 08.06.2026); die Suche vom 4. und 5. September 2026 hat sie nicht gefunden.
 Prüfung, Wortlaut der Berichtigung, Textvorschlag und Folgeänderungen stehen in der
-[Abgleichnotiz vom 10.11.2026](../abgleichnotiz_2026-11-10_gutachten.md), Abschnitte 2 und 3. Der Literaturnachtrag vom 11.12.2026 übernimmt die Dreimassenstudie in § 2.2 und ins Literaturverzeichnis. Anhang C unterscheidet den Suchstand vom September von der späteren Verifikation.
+[Abgleichnotiz vom 10.11.2026](../abgleichnotiz_2026-11-10_gutachten.md), Abschnitte 2 und 3. Der Literaturnachtrag vom 11.12.2026 übernimmt die Dreimassenstudie in § 2.2 und ins Literaturverzeichnis. Weitere 16 Titel aus den BibTeX-Ergänzungen vom 7. und 8. Dezember sind in Kapitel 2 und Anhang B eingeordnet. Anhang C dokumentiert den Suchstand vom September, die spätere Verifikation und die zwei Einordnungen auf Abstractbasis.
 
 ## Änderungen
 
