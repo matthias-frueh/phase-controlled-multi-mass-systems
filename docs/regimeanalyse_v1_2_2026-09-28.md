@@ -8,6 +8,8 @@
 **Schwerpunkt:** Linie A – Kontakt-/Regimedynamik im 19×19-Phasenraum  
 **Ersetzt:** `PCMMS_Regimeanalyse_v1_1_2026-09-23.md`; neu ist der Nachtrag zur Bistabilität der Satelliteninseln (§7a), Änderungsvermerk am Ende
 
+> **Nachtrag vom 11.12.2026.** Für alle 23 Rasterpunkte liegt eine [neue Ereignislöser-Serie mit Skript und Auswertung](../rechnungen/langlaeufe_2026-12-10/README.md) vor. Der Standardstart läuft über 2400 s, der zweite Start über 300 s. Die Konvergenzfolge, ein Scan der Einzugsgebiete und der Lyapunov-Test aus §13 bleiben offen.
+
 > **Vermerk (22.10.2026).** Originaldatei `PCMMS_Regimeanalyse_v1_2_2026-09-28.md`, Stand 28.09.2026 (v1.2; ersetzt
 > v1.1 vom 23.09.2026, die nicht im Repository liegt); interne numerische Prüf- und Ergebnisnotiz, hier unverändert bis
 > auf diesen Vermerk. Linie A, Modell der Referenz-Engine (v3a, Festschritt-RK4); nur Simulation, keine Messdaten,
