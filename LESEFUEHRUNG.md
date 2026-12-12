@@ -78,7 +78,7 @@ Setzt B voraus; dort stehen Neuheitsgrad, Archiv-Vermerk und die Schwachstellen 
    der Vorzeichenregel der Schiefe, und die Berichtigung vom 10.11.2026 zu Anhang C; die Belege der Korrekturen
    liegen in den Unterordnern.
 2. [`docs/literaturabgleich_2026-09-12.md`](docs/literaturabgleich_2026-09-12.md) – Abgleich mit der Ratchet-,
-   Tribologie- und Kontaktdynamik-Literatur; noch nicht ins Arbeitspapier übernommen.
+   Tribologie- und Kontaktdynamik-Literatur. Die 13 Titel aus dem Septemberabgleich sind im [Arbeitspapier](docs/arbeitspapier/PCMMS_Arbeitspapier_v2_5.pdf) eingeordnet.
 3. [`docs/abgleichnotiz_2026-11-10_gutachten.md`](docs/abgleichnotiz_2026-11-10_gutachten.md), Abschnitte 1, 2
    und 4 – Abgleich eines simulierten Fachgutachtens (keine unabhängige Begutachtung), Prüfung dreier
    Literaturangaben, Abweichungen zwischen den Beitragsaussagen (BA-1 bis BA-5).

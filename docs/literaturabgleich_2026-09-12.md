@@ -1,5 +1,8 @@
 # PCMMS — Literaturabgleich für Forschungsrahmen v3.6 und Arbeitspapier
 
+**Nachtrag vom 11.12.2026.** Die zwölf Titel aus § 1.1 und der Konferenzbeitrag aus § 1.2 sind in der [Lesefassung des Arbeitspapiers v2.5](arbeitspapier/PCMMS_Arbeitspapier_v2_5.pdf) aufgenommen. Anhang C dokumentiert den Lesestand. Die folgenden Abschnitte halten den früheren Abgleich fest.
+
+
 **Stand:** 12. September 2026 – Version v3 (Korrekturläufe; Änderungslog in §8) · Repository-Fassung 20.09.2026: organisatorische Punkte (Einreichungswege) entfernt, Zieltext (B) als „Arbeitspapier“ bezeichnet, sonst unverändert · 25.09.2026: Schwellen in §4.2 (T3) an den Entwurf der Präregistrierung v2 angepasst · Nachträge 2. Oktober 2026: Prüfstand in §1.1 ergänzt (offene Angaben, Prüfweg); Regime-Abgrenzung in §2.6 und §6.2 für V1 an den Entwurf der Präregistrierung v2 angepasst  
 **Autor des PCMMS-Korpus:** Matthias Früh  
 **Funktion:** Einmal geschriebener Arbeitsabgleich für zwei Zieltexte: (A) `PCMMS_Forschungsrahmen_v3.6` und (B) Forschungsstand des Arbeitspapiers.  
